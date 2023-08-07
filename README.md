@@ -26,7 +26,7 @@ Aqui estão alguns casos de teste que foram verificados com sucesso:
 
 ## Funcionalidades e limitações
 
-O código implementado neste projeto é capaz de calcular corretamente o mínimo número de segundos necessários para encher os copos de água. Ele lida corretamente com valores nulos (caso em que nenhum copo precisa ser enchido) e com valores maiores que zero.
+O código implementado neste projeto é capaz de calcular corretamente o número mínimo de segundos necessários para encher os copos de água. Ele lida corretamente com valores nulos (caso em que nenhum copo precisa ser enchido) e com valores maiores que zero.
 
 No entanto, é importante mencionar que o código não lida com a validação de entrada inválida, como valores negativos ou arrays com tamanhos diferentes de 3 elementos.
 
