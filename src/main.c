@@ -1,10 +1,6 @@
 //Guilherme Stark//
 //LeetCode 2335// 
 
-
-//espaco=>O(n)//
-
-
 #include <stdio.h>
 #include <stdlib.h>
 

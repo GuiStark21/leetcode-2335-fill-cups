@@ -1,3 +1,6 @@
+//Guilherme Stark
+//Turma M1
+
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -71,7 +74,7 @@ int fillCups( int* amount ) {
 }
 
 int main() {
-    int amount[ 3 ] = { 88, 55, 76 };
+    int amount[ 3 ] = { 5, 0, 0 };
     int result = fillCups( amount );
     printf( "O mínimo número de segundos necessários é: %d\n", result );
     return 0;
