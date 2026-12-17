@@ -1,38 +1,49 @@
-## Desenvolvedor
-**Nome:** Guilherme Stark
+# Minimum Amount of Time to Fill Cups (LeetCode 2335) em C
 
-**Turma:** M1
+Solução em C para o problema [2335. Minimum Amount of Time to Fill Cups](https://leetcode.com/problems/minimum-amount-of-time-to-fill-cups/) do LeetCode. Trabalho acadêmico da UFPel.
 
-# Minimum Amount of Time to Fill Cups
-
-Este projeto é uma solução em C para o problema "Minimum Amount of Time to Fill Cups" do LeetCode. O objetivo é determinar o mínimo número de segundos necessários para encher todos os copos de água fria, morna e quente.
+O problema: um dispenser enche copos de água fria, morna e quente. A cada segundo ele pode encher dois copos de tipos diferentes ou um copo de qualquer tipo. Dada a quantidade de copos de cada tipo, qual é o menor tempo para encher todos?
 
 ## Como funciona
 
-A função fillCups recebe um array amount com 3 elementos, representando a quantidade de copos de água fria, morna e quente que devem ser enchidos, respectivamente. A solução utiliza uma lista encadeada para simular o processo de enchimento dos copos de água, considerando que a cada segundo, é possível encher 2 copos de água diferentes ou 1 copo de qualquer tipo de água.
+A solução simula o processo usando uma lista encadeada ordenada em ordem decrescente, que funciona como uma fila de prioridade:
 
-## Testes bem-sucedidos
+1. As três quantidades são inseridas na lista, da maior para a menor.
+2. A cada segundo, retira os dois tipos com mais copos restantes e enche um copo de cada (se o segundo já estiver em zero, enche só o primeiro).
+3. Os valores atualizados voltam para a lista, mantendo a ordem.
+4. Quando o maior valor chega a zero, todos os copos estão cheios e o tempo é devolvido.
 
-Aqui estão alguns casos de teste que foram verificados com sucesso:
+Toda a memória alocada para a lista é liberada no final.
 
-1. **Entrada**: amount = [1, 4, 2], **Saída esperada**: 4.
+## Como compilar e executar
 
-2. **Entrada**: amount = [5, 4, 4], **Saída esperada**: 7.
+```bash
+make        # compila com gcc -Wall -Wextra
+make run    # compila e executa
+make clean  # remove os arquivos gerados
+```
 
-3. **Entrada**: amount = [5, 0, 0], **Saída esperada**: 5.
+O código fica em `src/fill_cups.c`.
 
-4. **Entrada**: amount = [88, 55, 76], **Saída esperada**: 110.
+## Casos de teste
 
+| Entrada (fria, morna, quente) | Resultado esperado |
+| --- | --- |
+| [1, 4, 2] | 4 |
+| [5, 4, 4] | 7 |
+| [5, 0, 0] | 5 |
+| [88, 55, 76] | 110 |
+| [0, 0, 0] | 0 |
 
-## Funcionalidades e limitações
+## Verificação de memória
 
-O código implementado neste projeto é capaz de calcular corretamente o número mínimo de segundos necessários para encher os copos de água. Ele lida corretamente com valores nulos (caso em que nenhum copo precisa ser enchido) e com valores maiores que zero.
+O programa foi executado com o [Dr. Memory](https://drmemory.org/) durante o desenvolvimento, para verificar erros e vazamentos de memória.
 
-No entanto, é importante mencionar que o código não lida com a validação de entrada inválida, como valores negativos ou arrays com tamanhos diferentes de 3 elementos.
+## Limitações
 
+- Não valida entradas inválidas, como valores negativos.
+- A simulação faz um passo por segundo, então o tempo de execução cresce com o total de copos. Para este problema isso é suficiente, mas existe uma solução direta por fórmula.
 
-## Conclusão
+## Autor
 
-Este projeto fornece uma solução funcional para o problema do "Minimum Amount of Time to Fill Cups". Através do uso de uma lista encadeada, o código é capaz de calcular eficientemente o mínimo número de segundos necessários para encher os copos de água de acordo com as especificações do problema.
-
-Os testes realizados no Dr.Memory estão disponíveis para verificação neste repositório. 
+Guilherme Stark ([@GuiStark21](https://github.com/GuiStark21))
