@@ -1,5 +1,5 @@
-//Guilherme Stark
-//Turma M1
+// LeetCode 2335 - Minimum Amount of Time to Fill Cups
+// Autor: Guilherme Stark
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -57,8 +57,12 @@ int fillCups( int* amount ) {
     int time = 0;
     while ( pq->value != 0 ) {
         time ++;
+        // Enche um copo dos dois tipos com mais copos restantes
         int temp = dequeue( &pq ) - 1;
-        int temp2 = dequeue( &pq ) - 1;
+        int temp2 = dequeue( &pq );
+        if ( temp2 > 0 ) {
+            temp2--;
+        }
         insertDescending( &pq, temp );
         insertDescending( &pq, temp2 );
     }
